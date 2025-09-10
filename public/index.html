@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$STREAM Active Staking Rewards - Streamflow Education Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🌊</div>
+                    <div class="logo-text">
+                        <h1>Streamflow</h1>
+                        <p>$STREAM Active Staking Rewards</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="https://streamflow.foundation/" target="_blank" class="btn-primary">Stake Now</a>
+                    <a href="https://twitter.com/Streamflow_fi" target="_blank" class="btn-secondary">Follow @Streamflow_fi</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Earn Real Yield with $STREAM Active Staking Rewards</h2>
+                    <p class="hero-subtitle">Stake $STREAM tokens and earn rewards every hour from actual protocol revenue - not inflation!</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number" id="currentAPY">18.5%</span>
+                            <span class="stat-label">Current APY</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="totalStakers">2,847</span>
+                            <span class="stat-label">Active Stakers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="totalStaked">12.5M</span>
+                            <span class="stat-label">$STREAM Staked</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="https://streamflow.foundation/" target="_blank" class="btn-hero">Start Staking</a>
+                        <button class="btn-outline" onclick="scrollToCalculator()">Calculate Rewards</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="staking-animation">
+                        <div class="token-flow">
+                            <div class="token">$STREAM</div>
+                            <div class="arrow">→</div>
+                            <div class="rewards">💰 Rewards</div>
+                        </div>
+                        <div class="hourly-indicator">
+                            <span class="pulse"></span>
+                            <span>Every Hour</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits" id="benefits">
+            <div class="section-header">
+                <h3>Why Stake $STREAM?</h3>
+                <p>Discover the unique advantages of Streamflow's Active Staking Rewards program</p>
+            </div>
+            <div class="benefits-grid" id="benefitsGrid">
+                <!-- Benefits will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator" id="calculator">
+            <div class="section-header">
+                <h3>Staking Rewards Calculator</h3>
+                <p>See how much you can earn by staking $STREAM tokens</p>
+            </div>
+            <div class="calculator-container">
+                <div class="calculator-input">
+                    <div class="input-group">
+                        <label for="stakeAmount">Amount to Stake ($STREAM)</label>
+                        <input type="number" id="stakeAmount" placeholder="Enter amount" min="1" step="1">
+                        <div class="input-suggestions">
+                            <button class="suggestion-btn" onclick="setStakeAmount(1000)">1K</button>
+                            <button class="suggestion-btn" onclick="setStakeAmount(5000)">5K</button>
+                            <button class="suggestion-btn" onclick="setStakeAmount(10000)">10K</button>
+                            <button class="suggestion-btn" onclick="setStakeAmount(50000)">50K</button>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="calculateRewards()">Calculate Rewards</button>
+                </div>
+                <div class="calculator-results" id="calculatorResults" style="display: none;">
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <div class="result-icon">⏰</div>
+                            <div class="result-content">
+                                <h4>Hourly</h4>
+                                <div class="result-amount" id="hourlyReward">0 $STREAM</div>
+                                <div class="result-total" id="hourlyTotal">Total: 0 $STREAM</div>
+                            </div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-icon">📅</div>
+                            <div class="result-content">
+                                <h4>Daily</h4>
+                                <div class="result-amount" id="dailyReward">0 $STREAM</div>
+                                <div class="result-total" id="dailyTotal">Total: 0 $STREAM</div>
+                            </div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-icon">📊</div>
+                            <div class="result-content">
+                                <h4>Monthly</h4>
+                                <div class="result-amount" id="monthlyReward">0 $STREAM</div>
+                                <div class="result-total" id="monthlyTotal">Total: 0 $STREAM</div>
+                            </div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-icon">🎯</div>
+                            <div class="result-content">
+                                <h4>Yearly</h4>
+                                <div class="result-amount" id="yearlyReward">0 $STREAM</div>
+                                <div class="result-total" id="yearlyTotal">Total: 0 $STREAM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Stake Section -->
+        <section class="how-to-stake" id="howToStake">
+            <div class="section-header">
+                <h3>How to Stake $STREAM</h3>
+                <p>Follow these simple steps to start earning rewards</p>
+            </div>
+            <div class="steps-container" id="stepsContainer">
+                <!-- Steps will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Live Stats Section -->
+        <section class="live-stats">
+            <div class="section-header">
+                <h3>Live Staking Statistics</h3>
+                <p>Real-time data from the Streamflow staking ecosystem</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💎</div>
+                    <div class="stat-content">
+                        <h4>Total Value Locked</h4>
+                        <div class="stat-value" id="tvl">$562,500</div>
+                        <div class="stat-change positive">+12.5%</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h4>Active Stakers</h4>
+                        <div class="stat-value" id="activeStakers">2,847</div>
+                        <div class="stat-change positive">+45 today</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎁</div>
+                    <div class="stat-content">
+                        <h4>Rewards Today</h4>
+                        <div class="stat-value" id="rewardsToday">30,000 $STREAM</div>
+                        <div class="stat-change positive">+8.2%</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🗳️</div>
+                    <div class="stat-content">
+                        <h4>Governance Power</h4>
+                        <div class="stat-value" id="governancePower">78.5%</div>
+                        <div class="stat-change positive">+5.3%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="recent-activity">
+            <div class="section-header">
+                <h3>Recent Staking Activity</h3>
+                <p>See what's happening in the staking community</p>
+            </div>
+            <div class="activity-list" id="activityList">
+                <!-- Activity will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq" id="faq">
+            <div class="section-header">
+                <h3>Frequently Asked Questions</h3>
+                <p>Everything you need to know about $STREAM staking</p>
+            </div>
+            <div class="faq-container" id="faqContainer">
+                <!-- FAQ will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta">
+            <div class="cta-content">
+                <h3>Ready to Start Earning?</h3>
+                <p>Join thousands of stakers earning real yield from Streamflow protocol revenue</p>
+                <div class="cta-actions">
+                    <a href="https://streamflow.foundation/" target="_blank" class="btn-hero">Stake $STREAM Now</a>
+                    <a href="https://twitter.com/Streamflow_fi" target="_blank" class="btn-outline">Follow @Streamflow_fi</a>
+                </div>
+                <div class="cta-note">
+                    <p>💡 <strong>Pro Tip:</strong> The more tokens staked, the higher the rewards for everyone!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="https://streamflow.finance" target="_blank">Streamflow</a>
+                    <a href="https://streamflow.foundation/" target="_blank">Staking Dashboard</a>
+                    <a href="https://twitter.com/Streamflow_fi" target="_blank">Twitter</a>
+                    <a href="https://discord.gg/streamflow" target="_blank">Discord</a>
+                </div>
+                <div class="footer-note">
+                    <p>Built for Streamflow bounty submission | Educational platform for $STREAM Active Staking Rewards</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Loading staking data...</p>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification" style="display: none;">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

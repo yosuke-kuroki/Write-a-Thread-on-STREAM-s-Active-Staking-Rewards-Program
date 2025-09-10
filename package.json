@@ -1,0 +1,25 @@
+{
+  "name": "streamflow-staking-education",
+  "version": "1.0.0",
+  "description": "Educational platform for $STREAM Active Staking Rewards (ASR) program - Streamflow bounty submission",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": ["streamflow", "stream", "staking", "solana", "defi", "education", "asr"],
+  "author": "Streamflow Educator",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "@solana/web3.js": "^1.87.6",
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "chart.js": "^4.4.0",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
